@@ -1,0 +1,364 @@
+{
+  "name": "minitasks",
+  "displayName": "Minitasks",
+  "description": "A file-system based task manager for VSCode",
+  "repository": {
+    "url": "https://github.com/CypherPotato/minitasks"
+  },
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "scripts": {
+    "package": "bunx @vscode/vsce package"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "minitasks-container",
+          "title": "Minitasks",
+          "icon": "$(checklist)"
+        }
+      ]
+    },
+    "views": {
+      "minitasks-container": [
+        {
+          "id": "minitasks-view",
+          "name": "Tasks"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "minitasks-view",
+        "contents": "The folder currently open doesn't have Minitasks initialized. You can initialize it to enable task management features.\n\n[Initialize Minitasks](command:minitasks.initialize)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "minitasks.initialize",
+        "title": "Initialize minitasks"
+      },
+      {
+        "command": "minitasks.refresh",
+        "title": "Refresh tasks",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "minitasks.openTask",
+        "title": "Open task"
+      },
+      {
+        "command": "minitasks.createTask",
+        "title": "Create task",
+        "icon": "$(add)"
+      },
+      {
+        "command": "minitasks.setCategory",
+        "title": "Set status"
+      },
+      {
+        "command": "minitasks.createCategory",
+        "title": "Create category",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "minitasks.viewArchive",
+        "title": "View archive",
+        "icon": "$(archive)"
+      },
+      {
+        "command": "minitasks.renameCategory",
+        "title": "Rename category"
+      },
+      {
+        "command": "minitasks.deleteCategory",
+        "title": "Delete category"
+      },
+      {
+        "command": "minitasks.cloneTask",
+        "title": "Clone task"
+      },
+      {
+        "command": "minitasks.deleteTask",
+        "title": "Delete task"
+      },
+      {
+        "command": "minitasks.archiveTask",
+        "title": "Archive task"
+      },
+      {
+        "command": "minitasks.restoreTask",
+        "title": "Restore task"
+      },
+      {
+        "command": "minitasks.setDefaultCategory",
+        "title": "Set as backlog Category"
+      },
+      {
+        "command": "minitasks.setCategoryColor",
+        "title": "Set category color"
+      },
+      {
+        "command": "minitasks.openTaskFolder",
+        "title": "Open task folder"
+      },
+      {
+        "command": "minitasks.collapseAll",
+        "title": "Collapse All",
+        "icon": "$(collapse-all)"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "minitasks.submenu",
+        "label": "More Actions",
+        "icon": "$(ellipsis)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "minitasks.refresh",
+          "when": "view == minitasks-view",
+          "group": "navigation@1"
+        },
+        {
+          "command": "minitasks.collapseAll",
+          "when": "view == minitasks-view",
+          "group": "navigation@2"
+        },
+        {
+          "command": "minitasks.createTask",
+          "when": "view == minitasks-view",
+          "group": "navigation@0"
+        },
+        {
+          "submenu": "minitasks.submenu",
+          "when": "view == minitasks-view",
+          "group": "navigation@3"
+        }
+      ],
+      "minitasks.submenu": [
+        {
+          "command": "minitasks.createCategory",
+          "group": "1_actions@2"
+        },
+        {
+          "command": "minitasks.viewArchive",
+          "group": "2_view@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "minitasks.openTask",
+          "when": "viewItem == task",
+          "group": "0_open"
+        },
+        {
+          "command": "minitasks.openTaskFolder",
+          "when": "viewItem == task",
+          "group": "0_open@2"
+        },
+        {
+          "command": "minitasks.setCategory",
+          "when": "viewItem == task",
+          "group": "1_modification@1"
+        },
+        {
+          "command": "minitasks.cloneTask",
+          "when": "viewItem == task",
+          "group": "1_modification@2"
+        },
+        {
+          "command": "minitasks.archiveTask",
+          "when": "viewItem == task",
+          "group": "2_archive"
+        },
+        {
+          "command": "minitasks.deleteTask",
+          "when": "viewItem == task",
+          "group": "3_delete"
+        },
+        {
+          "command": "minitasks.setDefaultCategory",
+          "when": "viewItem == category",
+          "group": "0_config@1"
+        },
+        {
+          "command": "minitasks.setCategoryColor",
+          "when": "viewItem == category",
+          "group": "0_config@2"
+        },
+        {
+          "command": "minitasks.renameCategory",
+          "when": "viewItem == category",
+          "group": "1_modification"
+        },
+        {
+          "command": "minitasks.deleteCategory",
+          "when": "viewItem == category",
+          "group": "2_delete"
+        },
+        {
+          "command": "minitasks.restoreTask",
+          "when": "viewItem == archivedTask",
+          "group": "1_modification"
+        },
+        {
+          "command": "minitasks.deleteTask",
+          "when": "viewItem == archivedTask",
+          "group": "2_delete"
+        },
+        {
+          "command": "minitasks.createTask",
+          "when": "viewItem == category",
+          "group": "inline"
+        }
+      ]
+    },
+    "languageModelTools": [
+      {
+        "name": "minitasks_listCategories",
+        "displayName": "List Categories",
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "listCategories",
+        "icon": "$(folder)",
+        "userDescription": "Lists all available task categories in the workspace",
+        "modelDescription": "REQUIRED: Lists all available categories in the .minitasks directory. Categories are folders that organize tasks by status. ALWAYS use this tool FIRST before any task operation to discover the project's category structure. DO NOT assume category names - they vary per project. DO NOT use terminal commands to list directories. Returns category names, task counts, and which is the default category.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "minitasks_listTasks",
+        "displayName": "List Tasks",
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "listTasks",
+        "icon": "$(checklist)",
+        "userDescription": "Lists all tasks from the Minitasks task manager organized by category",
+        "modelDescription": "Lists all tasks from the .minitasks directory in the workspace. Tasks are organized by categories like Backlog, In Progress, Review, Done. Use this tool when the user wants to see their tasks, check task status, or find a specific task. Returns task titles, folder names, creation dates, authors, and tags for each task.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string",
+              "description": "Filter tasks by category name (e.g., 'Backlog', 'In Progress', 'Review', 'Done'). If not provided, lists tasks from all categories."
+            },
+            "filter": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Array of keywords for fuzzy search. Tasks matching any keyword in title, tags, or description will be returned."
+            }
+          }
+        }
+      },
+      {
+        "name": "minitasks_createTask",
+        "displayName": "Create Task",
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "createTask",
+        "icon": "$(add)",
+        "userDescription": "Creates a new task in Minitasks",
+        "modelDescription": "Creates a new task in the .minitasks directory. Use this tool when the user wants to create, add, or register a new task. The task will be created with a task.md file containing the title, creation date, and author. Tasks are organized in category folders.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "The title of the task to create. This is required."
+            },
+            "category": {
+              "type": "string",
+              "description": "The category to create the task in (e.g., 'Backlog', 'In Progress'). Defaults to the configured default category (usually 'Backlog')."
+            },
+            "description": {
+              "type": "string",
+              "description": "Optional description or details for the task content. If not provided, uses the title."
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Optional array of tags for the task (e.g., ['bug', 'urgent'])."
+            }
+          },
+          "required": [
+            "title"
+          ]
+        }
+      },
+      {
+        "name": "minitasks_updateTaskStatus",
+        "displayName": "Update Task",
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "updateTaskStatus",
+        "icon": "$(edit)",
+        "userDescription": "Updates a task's category, tags, or content",
+        "modelDescription": "REQUIRED for updating tasks: Updates a task in Minitasks. Can change the category (status), tags, and/or content. ALWAYS use this tool instead of terminal commands to modify tasks. The task can be identified by its folder name or title. At least one update field (newCategory, tags, or content) must be provided.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "taskIdentifier": {
+              "type": "string",
+              "description": "The task folder name (e.g., '260201-mytask') or the task title to identify which task to update."
+            },
+            "newCategory": {
+              "type": "string",
+              "description": "The target category to move the task to (e.g., 'In Progress', 'Done', 'Review'). Optional if only updating tags or content."
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "New tags to set on the task. Replaces existing tags."
+            },
+            "content": {
+              "type": "string",
+              "description": "New content/description for the task. Replaces the content after the front-matter."
+            }
+          },
+          "required": [
+            "taskIdentifier"
+          ]
+        }
+      },
+      {
+        "name": "minitasks_getNextTask",
+        "displayName": "Get Next Task",
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "getNextTask",
+        "icon": "$(arrow-circle-right)",
+        "userDescription": "Gets the oldest task from a category (default: Backlog)",
+        "modelDescription": "Retrieves the oldest task from a specified category, sorted by creation date. This is useful for finding the next task to work on. By default, it gets the oldest task from the Backlog category. Returns the full task details including title, description, author, tags, and folder name.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string",
+              "description": "The category to get the next task from (e.g., 'Backlog', 'In Progress'). Defaults to the configured default category (usually 'Backlog')."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0"
+  }
+}
