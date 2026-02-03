@@ -6,6 +6,7 @@
     "url": "https://github.com/CypherPotato/minitasks"
   },
   "version": "0.0.1",
+  "publisher": "cypherpotato",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -13,6 +14,7 @@
     "Other"
   ],
   "scripts": {
+    "check-syntax": "bunx tsc --noEmit --allowJs --checkJs --skipLibCheck *.js",
     "package": "bunx @vscode/vsce package"
   },
   "activationEvents": [
@@ -33,7 +35,8 @@
       "minitasks-container": [
         {
           "id": "minitasks-view",
-          "name": "Tasks"
+          "name": "Tasks",
+          "icon": "$(checklist)"
         }
       ]
     },
@@ -113,6 +116,14 @@
         "title": "Open task folder"
       },
       {
+        "command": "minitasks.copyTaskId",
+        "title": "Copy task ID"
+      },
+      {
+        "command": "minitasks.copyTask",
+        "title": "Copy task"
+      },
+      {
         "command": "minitasks.collapseAll",
         "title": "Collapse All",
         "icon": "$(collapse-all)"
@@ -168,6 +179,16 @@
           "command": "minitasks.openTaskFolder",
           "when": "viewItem == task",
           "group": "0_open@2"
+        },
+        {
+          "command": "minitasks.copyTaskId",
+          "when": "viewItem == task",
+          "group": "0_copy@1"
+        },
+        {
+          "command": "minitasks.copyTask",
+          "when": "viewItem == task",
+          "group": "0_copy@2"
         },
         {
           "command": "minitasks.setCategory",
@@ -358,7 +379,7 @@
     ]
   },
   "devDependencies": {
-    "@types/vscode": "^1.85.0",
-    "@types/node": "^20.0.0"
+    "@types/node": "^25.2.0",
+    "@types/vscode": "^1.85.0"
   }
 }

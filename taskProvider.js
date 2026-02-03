@@ -129,7 +129,8 @@ class MinitasksTreeDataProvider {
             const root = taskManager.getWorkspaceRoot();
             if (!root) return [];
 
-            const categoryPath = path.join(root, taskManager.extensionPath, element.label);
+            const categoryLabel = typeof element.label === 'string' ? element.label : element.label.label;
+            const categoryPath = path.join(root, taskManager.extensionPath, categoryLabel);
             if (!fs.existsSync(categoryPath)) return [];
 
             const tasks = fs.readdirSync(categoryPath, { withFileTypes: true })
@@ -152,7 +153,7 @@ class MinitasksTreeDataProvider {
                             }
                         }
                     }
-                    return new TaskItem(label, dirent.name, element.label, vscode.TreeItemCollapsibleState.None, firstTag);
+                    return new TaskItem(label, dirent.name, categoryLabel, vscode.TreeItemCollapsibleState.None, firstTag);
                 });
 
             return tasks;

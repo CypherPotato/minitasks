@@ -269,6 +269,32 @@ function activate(context) {
             await vscode.commands.executeCommand('revealInExplorer', folderUri);
         })
     );
+
+    context.subscriptions.push(
+        vscode.commands.registerCommand('minitasks.copyTaskId', async (taskItem) => {
+            if (!taskItem) return;
+
+            await vscode.env.clipboard.writeText(taskItem.folderName);
+            vscode.window.showInformationMessage(`Task ID copied: ${taskItem.folderName}`);
+        })
+    );
+
+    context.subscriptions.push(
+        vscode.commands.registerCommand('minitasks.copyTask', async (taskItem) => {
+            if (!taskItem) return;
+
+            const root = taskManager.getWorkspaceRoot();
+            const filePath = path.join(root, taskManager.extensionPath, taskItem.category, taskItem.folderName, 'task.md');
+
+            if (fs.existsSync(filePath)) {
+                const content = fs.readFileSync(filePath, 'utf8');
+                await vscode.env.clipboard.writeText(content);
+                vscode.window.showInformationMessage('Task content copied to clipboard!');
+            } else {
+                vscode.window.showErrorMessage('Task file not found!');
+            }
+        })
+    );
 }
 
 function deactivate() { }
