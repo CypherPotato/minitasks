@@ -114,12 +114,17 @@ class ListTasksTool {
                         if (tagsMatch) tags = tagsMatch[1].split(',').map(t => t.trim());
                     }
 
+                    const taskPath = path.join(categoryPath, d.name);
+                    const allFiles = fs.readdirSync(taskPath);
+                    const hasAttachments = allFiles.some(f => f !== 'task.md');
+
                     return {
                         folderName: d.name,
                         title,
                         createdAt,
                         author,
                         tags,
+                        hasAttachments,
                         _content: content
                     };
                 })
@@ -288,13 +293,18 @@ class GetNextTaskTool {
                     }
                 }
 
+                const taskPath = path.join(categoryPath, d.name);
+                const allFiles = fs.readdirSync(taskPath);
+                const taskFiles = allFiles.filter(f => f !== 'task.md');
+
                 return {
                     folderName: d.name,
                     title,
                     createdAt,
                     author,
                     tags,
-                    description
+                    description,
+                    files: taskFiles
                 };
             })
             .sort((a, b) => a.folderName.localeCompare(b.folderName));
